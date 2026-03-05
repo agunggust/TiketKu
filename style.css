@@ -1,0 +1,583 @@
+/* ============================================
+   TiketKu – style.css
+   Tema: Elegan, warm & bersih
+   ============================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg:          #faf7f2;
+  --card-bg:     #ffffff;
+  --accent:      #c8412b;
+  --accent-dark: #9e2d1e;
+  --accent-light:#fde8e4;
+  --text:        #1a1a1a;
+  --muted:       #6b6b6b;
+  --border:      #e0dbd3;
+  --success:     #2d7a4f;
+  --font-display:'Plus Jakarta Sans', sans-serif;
+  --font-body:   'Plus Jakarta Sans', sans-serif;
+  --radius:      12px;
+  --shadow:      0 4px 24px rgba(0,0,0,0.08);
+  --transition:  0.25s ease;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- HEADER ---- */
+.site-header {
+  background: var(--accent);
+  color: #fff;
+  text-align: center;
+  padding: 28px 20px 24px;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+}
+
+.tagline {
+  font-size: 0.9rem;
+  margin-top: 4px;
+  opacity: 0.85;
+  font-weight: 300;
+}
+
+/* ---- CONTAINER ---- */
+.container {
+  flex: 1;
+  max-width: 620px;
+  width: 100%;
+  margin: 32px auto;
+  padding: 0 16px;
+}
+
+/* ---- STEP INDICATOR ---- */
+.steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 28px;
+  gap: 0;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.step-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: #fff;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.step span {
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.step.active .step-circle {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 0 0 4px var(--accent-light);
+}
+
+.step.active span {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.step.done .step-circle {
+  background: var(--success);
+  border-color: var(--success);
+  color: #fff;
+}
+
+.step-line {
+  flex: 1;
+  height: 2px;
+  background: var(--border);
+  margin: 0 8px;
+  margin-bottom: 22px;
+  max-width: 80px;
+  transition: var(--transition);
+}
+
+/* ---- CARD ---- */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 36px 32px;
+  border: 1px solid var(--border);
+}
+
+/* ---- SECTION TITLE ---- */
+.section-title {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  color: var(--text);
+  margin-bottom: 24px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--accent-light);
+}
+
+/* ---- FIELD ---- */
+.field {
+  margin-bottom: 20px;
+}
+
+.field label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 8px;
+  letter-spacing: 0.2px;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--text);
+  background: #fff;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  outline: none;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-light);
+}
+
+.field input::placeholder {
+  color: #bbb;
+}
+
+.hint {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+/* ---- EVENT INFO BOX ---- */
+.event-info {
+  background: var(--accent-light);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+  border-left: 4px solid var(--accent);
+  animation: fadeIn 0.3s ease;
+}
+
+.event-info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.88rem;
+  padding: 4px 0;
+  color: var(--text);
+}
+
+.event-info-row span {
+  color: var(--muted);
+}
+
+/* ---- TICKET OPTIONS ---- */
+.ticket-options {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ticket-card {
+  flex: 1;
+  min-width: 100px;
+  cursor: pointer;
+  display: block;
+}
+
+.ticket-card input[type="radio"] {
+  display: none;
+}
+
+.ticket-label {
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+  transition: var(--transition);
+  background: #fff;
+}
+
+.ticket-label strong {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.ticket-label span {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.ticket-card input[type="radio"]:checked + .ticket-label {
+  border-color: var(--accent);
+  background: var(--accent-light);
+}
+
+.ticket-card:hover .ticket-label {
+  border-color: var(--accent);
+}
+
+/* ---- QTY CONTROL ---- */
+.qty-control {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  width: fit-content;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.qty-control button {
+  background: #f5f3ef;
+  border: none;
+  width: 40px;
+  height: 40px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: var(--text);
+  transition: background var(--transition);
+}
+
+.qty-control button:hover {
+  background: var(--accent-light);
+  color: var(--accent);
+}
+
+.qty-control span {
+  width: 48px;
+  text-align: center;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* ---- TOTAL BOX ---- */
+.total-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin-top: 4px;
+  margin-bottom: 22px;
+  animation: fadeIn 0.3s ease;
+}
+
+.total-box span {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.total-box strong {
+  font-size: 1.25rem;
+  font-family: var(--font-display);
+}
+
+/* ---- SUMMARY BOX ---- */
+.summary-box {
+  background: #faf7f2;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 18px;
+  margin-bottom: 20px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+.summary-row:last-child {
+  border-bottom: none;
+  padding-top: 12px;
+  margin-top: 4px;
+}
+
+.summary-row span {
+  color: var(--muted);
+}
+
+.summary-row strong {
+  color: var(--text);
+  text-align: right;
+  max-width: 60%;
+}
+
+.summary-row.total strong {
+  color: var(--accent);
+  font-size: 1.1rem;
+  font-family: var(--font-display);
+}
+
+/* ---- AGREE ROW ---- */
+.agree-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 22px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.agree-row input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.agree-row a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.agree-row a:hover {
+  text-decoration: underline;
+}
+
+/* ---- CONFIRM SUB ---- */
+.confirm-sub {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-top: -14px;
+  margin-bottom: 20px;
+}
+
+/* ---- BUTTONS ---- */
+.btn-next {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition);
+  letter-spacing: 0.3px;
+}
+
+.btn-next:hover {
+  background: var(--accent-dark);
+  transform: translateY(-1px);
+}
+
+.btn-next:active {
+  transform: translateY(0);
+}
+
+.btn-back {
+  padding: 13px 20px;
+  background: transparent;
+  color: var(--muted);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-back:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-submit {
+  flex: 1;
+  padding: 13px;
+  background: var(--success);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition);
+}
+
+.btn-submit:hover {
+  background: #235f3e;
+  transform: translateY(-1px);
+}
+
+.btn-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* ---- HIDDEN ---- */
+.hidden {
+  display: none !important;
+}
+
+/* ---- MODAL ---- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  padding: 20px;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-box {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 40px 32px;
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+  animation: slideUp 0.35s ease;
+}
+
+.modal-icon {
+  font-size: 3rem;
+  margin-bottom: 14px;
+}
+
+.modal-box h3 {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--success);
+  margin-bottom: 10px;
+}
+
+.modal-box p {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+
+.booking-id {
+  display: inline-block;
+  background: #f0f0f0;
+  border-radius: 6px;
+  padding: 8px 18px;
+  font-family: monospace;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 1px;
+  margin-bottom: 24px;
+}
+
+/* ---- FOOTER ---- */
+footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+}
+
+/* ---- ANIMATIONS ---- */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.form-step {
+  animation: fadeIn 0.3s ease;
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 500px) {
+  .card {
+    padding: 24px 18px;
+  }
+
+  .ticket-options {
+    flex-direction: column;
+  }
+
+  .btn-row {
+    flex-direction: column-reverse;
+  }
+
+  .btn-back {
+    width: 100%;
+    text-align: center;
+  }
+
+  .steps {
+    gap: 0;
+  }
+
+  .step span {
+    font-size: 0.65rem;
+  }
+}

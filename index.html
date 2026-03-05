@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TiketKu – Pesan Tiket Online</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="logo">🎟 TiketKu</div>
+    <p class="tagline">Pesan tiket dengan mudah & cepat</p>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+
+    <!-- STEP INDICATOR -->
+    <div class="steps">
+      <div class="step active" id="step-dot-1">
+        <div class="step-circle">1</div>
+        <span>Pilih Acara</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step" id="step-dot-2">
+        <div class="step-circle">2</div>
+        <span>Data Diri</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step" id="step-dot-3">
+        <div class="step-circle">3</div>
+        <span>Konfirmasi</span>
+      </div>
+    </div>
+
+    <!-- FORM CARD -->
+    <div class="card">
+
+      <!-- STEP 1: Pilih Acara -->
+      <div class="form-step" id="form-step-1">
+        <h2 class="section-title">Pilih Acara & Tiket</h2>
+
+        <div class="field">
+          <label for="event">Pilih Acara</label>
+          <select id="event" onchange="updateEventInfo()">
+            <option value="">-- Pilih acara --</option>
+            <option value="konser-raisa" data-date="20 Juli 2025" data-venue="GBK Arena, Jakarta" data-price="250000">Konser Raisa – "Tiba Tiba Cinta Datang"</option>
+            <option value="festival-jazz" data-date="5 Agustus 2025" data-venue="Istora Senayan, Jakarta" data-price="175000">Java Jazz Festival 2025</option>
+            <option value="pameran-seni" data-date="12 Agustus 2025" data-venue="Museum Nasional, Jakarta" data-price="75000">Pameran Seni Rupa "Nusantara"</option>
+            <option value="stand-up" data-date="25 Agustus 2025" data-venue="Balai Sarbini, Jakarta" data-price="150000">Stand Up Comedy Night</option>
+          </select>
+        </div>
+
+        <!-- Event Info Box -->
+        <div class="event-info" id="event-info" style="display:none;">
+          <div class="event-info-row"><span>📅 Tanggal</span><strong id="info-date">–</strong></div>
+          <div class="event-info-row"><span>📍 Venue</span><strong id="info-venue">–</strong></div>
+          <div class="event-info-row"><span>💰 Harga/tiket</span><strong id="info-price">–</strong></div>
+        </div>
+
+        <div class="field">
+          <label for="ticket-type">Kategori Tiket</label>
+          <div class="ticket-options" id="ticket-options">
+            <label class="ticket-card">
+              <input type="radio" name="ticket-type" value="reguler" checked />
+              <div class="ticket-label">
+                <strong>Reguler</strong>
+                <span>Akses penuh</span>
+              </div>
+            </label>
+            <label class="ticket-card">
+              <input type="radio" name="ticket-type" value="vip" />
+              <div class="ticket-label">
+                <strong>VIP</strong>
+                <span>Kursi terbaik + merchandise</span>
+              </div>
+            </label>
+            <label class="ticket-card">
+              <input type="radio" name="ticket-type" value="vvip" />
+              <div class="ticket-label">
+                <strong>VVIP</strong>
+                <span>Meet & greet + semua fasilitas</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="qty">Jumlah Tiket</label>
+          <div class="qty-control">
+            <button type="button" onclick="changeQty(-1)">−</button>
+            <span id="qty-display">1</span>
+            <button type="button" onclick="changeQty(1)">+</button>
+          </div>
+          <p class="hint">Maks. 5 tiket per pesanan</p>
+        </div>
+
+        <div class="total-box" id="total-box" style="display:none;">
+          <span>Total Pembayaran</span>
+          <strong id="total-price">Rp 0</strong>
+        </div>
+
+        <button class="btn-next" onclick="goToStep(2)">Lanjut →</button>
+      </div>
+
+      <!-- STEP 2: Data Diri -->
+      <div class="form-step hidden" id="form-step-2">
+        <h2 class="section-title">Data Pemesan</h2>
+
+        <div class="field">
+          <label for="fullname">Nama Lengkap</label>
+          <input type="text" id="fullname" placeholder="Masukkan nama lengkap Anda" />
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="contoh@email.com" />
+        </div>
+
+        <div class="field">
+          <label for="phone">Nomor Telepon / WhatsApp</label>
+          <input type="tel" id="phone" placeholder="08xxxxxxxxxx" />
+        </div>
+
+        <div class="field">
+          <label for="id-number">NIK / No. Identitas</label>
+          <input type="text" id="id-number" placeholder="16 digit NIK KTP" maxlength="16"/>
+        </div>
+
+        <div class="field">
+          <label for="payment">Metode Pembayaran</label>
+          <select id="payment">
+            <option value="">-- Pilih metode --</option>
+            <option value="transfer-bca">Transfer Bank BCA</option>
+            <option value="transfer-bni">Transfer Bank BNI</option>
+            <option value="gopay">GoPay</option>
+            <option value="ovo">OVO</option>
+            <option value="dana">DANA</option>
+            <option value="qris">QRIS</option>
+          </select>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-back" onclick="goToStep(1)">← Kembali</button>
+          <button class="btn-next" onclick="goToStep(3)">Lanjut →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Konfirmasi -->
+      <div class="form-step hidden" id="form-step-3">
+        <h2 class="section-title">Konfirmasi Pesanan</h2>
+        <p class="confirm-sub">Periksa kembali detail pesanan Anda sebelum melanjutkan.</p>
+
+        <div class="summary-box" id="summary-box">
+          <!-- Diisi oleh JS -->
+        </div>
+
+        <div class="agree-row">
+          <input type="checkbox" id="agree" />
+          <label for="agree">Saya menyetujui <a href="#">syarat & ketentuan</a> yang berlaku.</label>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-back" onclick="goToStep(2)">← Kembali</button>
+          <button class="btn-submit" onclick="submitOrder()">✔ Pesan Sekarang</button>
+        </div>
+      </div>
+
+    </div><!-- end .card -->
+  </main>
+
+  <!-- SUCCESS MODAL -->
+  <div class="modal-overlay" id="modal" style="display:none;">
+    <div class="modal-box">
+      <div class="modal-icon">🎉</div>
+      <h3>Pesanan Berhasil!</h3>
+      <p id="modal-message">Tiket Anda telah dipesan. Konfirmasi akan dikirim ke email Anda.</p>
+      <div class="booking-id" id="booking-id">–</div>
+      <button class="btn-next" onclick="resetForm()">Pesan Tiket Lagi</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 TiketKu. Dibuat dengan ❤ untuk kemudahan Anda.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
